@@ -1,0 +1,23 @@
+apiVersion: pefy.tech/v1alpha1
+kind: OmegaEdgeConsumer
+metadata:
+  name: deer-flow-pefy-tech
+spec:
+  governanceAuthority: GARKAEL-OMEGA
+  profiles: [EDGE-C, EDGE-A, EDGE-F]
+  kubernetes:
+    api: GatewayAPI
+    preferredImplementations: [nginx-gateway-fabric, envoy-gateway]
+    newCommunityIngressNginxAllowed: false
+  publicExposure:
+    directApplicationBindAllowed: false
+  controls:
+    trustedProxyBoundary: required
+    identityHeaderSanitization: required
+    rateLimit: required
+    requestLimits: required
+    streamingValidation: required
+    observability: OpenTelemetry
+    rollback: required
+    councilsAndCouncillors: all
+  status: ADOPTION_BASELINE_ONLY
